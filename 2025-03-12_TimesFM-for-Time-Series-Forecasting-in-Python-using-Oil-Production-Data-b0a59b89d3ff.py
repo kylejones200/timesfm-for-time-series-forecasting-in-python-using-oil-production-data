@@ -8,10 +8,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 import timesfm
 from data_io import read_csv
 from sklearn.model_selection import TimeSeriesSplit
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 # North Dakota well-month sample (kylejones200/datasets, oil-gas/nd-production-well-sample)
 df = pd.read_parquet(
@@ -63,7 +64,6 @@ plt.plot(forecast_df["ds"], forecast_df["timesfm"], label="Forecast", color="red
 plt.savefig("timesfm_test_forecast_tufte.png", dpi=300)
 plt.show()
 
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -190,7 +190,7 @@ def main(plot: bool = False):
             )
 
         ax.set_title("EIA Net Generation — TimesFM forecast Jan-Aug 2025")
-        signalplot.save("eia_timesfm_last_fold.png")
+        plt.savefig("eia_timesfm_last_fold.png")
 
 
 if __name__ == "__main__":
