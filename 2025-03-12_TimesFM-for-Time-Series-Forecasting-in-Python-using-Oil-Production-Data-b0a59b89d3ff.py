@@ -13,11 +13,15 @@ import timesfm
 from data_io import read_csv
 from sklearn.model_selection import TimeSeriesSplit
 
-df = read_csv("north_dakota_production.csv")
+# North Dakota well-month sample (kylejones200/datasets, oil-gas/nd-production-well-sample)
+df = pd.read_parquet(
+    "https://raw.githubusercontent.com/kylejones200/datasets/main/"
+    "oil-gas/nd-production-well-sample/nd_well_sample.parquet"
+)
 # Select top two wells with nonzero oil production
 top_wells = df[df["Oil"] > 0].nlargest(2, "Oil")["API_WELLNO"]
 df = df[df["API_WELLNO"].isin(top_wells)].rename(
-    columns={"API_WELLNO": "unique_id", "Date": "ds", "Oil": "y"}
+    columns={"API_WELLNO": "unique_id", "ReportDate": "ds", "Oil": "y"}
 )
 df["ds"] = pd.to_datetime(df["ds"])
 
