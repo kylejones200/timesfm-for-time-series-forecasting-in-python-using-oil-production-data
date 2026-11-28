@@ -12,9 +12,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from flask import Flask, jsonify, request
 from timesfm import TimesFm
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
@@ -37,7 +38,6 @@ logger.info(f"Date range: {ts.index.min()} to {ts.index.max()}")
 logger.info(f"Value range: {ts.min():.2f} to {ts.max():.2f}")
 
 # Visualize
-signalplot.apply(font_family="serif")
 fig, ax = plt.subplots(figsize=(14, 6))
 ax.plot(ts.index, ts.values, linewidth=2, color="#1f77b4")
 ax.set_title("Oklahoma Energy Production (1970-2023)", fontsize=14, fontweight="bold")
